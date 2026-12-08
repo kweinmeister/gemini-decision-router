@@ -15,6 +15,10 @@ concurrency:
 
 jobs:
   antigravity-review:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.fork == false &&
+      github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -37,5 +41,5 @@ jobs:
           github-token: ${{ github.token }}
           mode: review
           prompt: /antigravity-review
-          trust-workspace: "true"
+          trust-workspace: "false"
           sandbox-profile: "true"
