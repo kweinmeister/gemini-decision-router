@@ -18,7 +18,7 @@ Tiers, the model catalog, thinking levels, and relative compute weights (`comput
 | `t3_hydrogen_high`  | `gemini-4-hydrogen`     | `high`         |
 | `t4_hydrogen_xhigh` | `gemini-4-hydrogen`     | `xhigh`        |
 
-`gemini-3.8-flash`, `gemini-4-argon`, and `gemini-4-carbon` also have `compute_weight` entries in the catalog for custom ladders; see [Custom tiers](#7-custom-tiers-toml). On load, `TierLadder` checks that every model supports its tier's thinking level, every model defines `compute_weight`, and `score_cutoffs` has one fewer entry than the number of tiers.
+`gemini-3.8-flash`, `gemini-4-neon`, and `gemini-4-carbon` also have `compute_weight` entries in the catalog for custom ladders; see [Custom tiers](#7-custom-tiers-toml). On load, `TierLadder` checks that every model supports its tier's thinking level, every model defines `compute_weight`, and `score_cutoffs` has one fewer entry than the number of tiers.
 
 ### Router-pass media compression
 

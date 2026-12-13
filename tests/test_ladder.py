@@ -42,7 +42,7 @@ schema_version = 1
 
 [router]
 fallback_tier = "mid"
-frontier_tiers = ["argon", "carbon"]
+frontier_tiers = ["neon", "carbon"]
 score_cutoffs = [0.65, 1.45, 2.35, 3.25]
 
 [models."gemini-decision-1"]
@@ -56,7 +56,7 @@ compute_weight = { input = 0.4, output = 3.5 }
 thinking_levels = ["low", "medium"]
 compute_weight = { input = 1.0, output = 5.0 }
 
-[models."gemini-4-argon"]
+[models."gemini-4-neon"]
 thinking_levels = ["medium"]
 compute_weight = { input = 2.5, output = 13.0 }
 
@@ -89,8 +89,8 @@ cannot_solve = "frontier"
 expected_output_tokens = { default = 400, code = 900 }
 
 [[tiers]]
-id = "argon"
-model = "gemini-4-argon"
+id = "neon"
+model = "gemini-4-neon"
 thinking_level = "medium"
 can_solve = "complex"
 cannot_solve = "max depth"
@@ -207,8 +207,8 @@ def test_custom_five_tier_ladder_routes_with_carbon(carbon_ladder: TierLadder) -
 
     cfg = RouterPolicyConfig(policy="score_tail", ladder=carbon_ladder)
     probs = {"0": 0.40, "1": 0.15, "2": 0.05, "3": 0.25, "4": 0.15}
-    # tail mass on {argon, carbon} = 0.40 >= 0.35 -> escalate to cheapest frontier tier (argon)
-    assert select_tier_from_score_distribution(1.8, probs, None, cfg)[0] == "argon"
+    # tail mass on {neon, carbon} = 0.40 >= 0.35 -> escalate to cheapest frontier tier (neon)
+    assert select_tier_from_score_distribution(1.8, probs, None, cfg)[0] == "neon"
     # score above the last cutoff -> top tier
     assert select_tier_from_score_distribution(3.6, probs, None, cfg)[0] == "carbon"
 
@@ -294,5 +294,5 @@ def test_cli_tiers_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -
     p.write_text(CARBON_LADDER_TOML)
     assert cli_main(["tiers", "--tiers", str(p)]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert [t["id"] for t in out["tiers"]] == ["lite", "low", "mid", "argon", "carbon"]
+    assert [t["id"] for t in out["tiers"]] == ["lite", "low", "mid", "neon", "carbon"]
     assert out["baseline_tier"] == "carbon"
