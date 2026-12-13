@@ -39,7 +39,7 @@ compute_weight = { input = 0.2, output = 1.67 }
 thinking_levels = ["low", "medium", "high"]
 compute_weight = { input = 1.0, output = 5.0 }
 
-[models."gemini-4-argon"]
+[models."gemini-4-neon"]
 thinking_levels = ["low", "medium", "high"]
 compute_weight = { input = 2.67, output = 13.33 }
 

@@ -71,7 +71,7 @@ def test_validate_thinking_level_allows_supported_levels(model: str, level: str)
     [
         "gemini-3.8-flash",
         "gemini-4-hydrogen",
-        "gemini-4-argon",
+        "gemini-4-neon",
         "gemini-4-carbon",
     ],
 )
@@ -179,8 +179,8 @@ def test_noul_questions_express_cumulative_capability() -> None:
 def test_compute_units_scales_across_models() -> None:
     usage = Usage(input=100_000, output=10_000)
     flash_units = calculate_compute_units("gemini-4-hydrogen", usage)
-    argon_units = calculate_compute_units("gemini-4-argon", usage)
-    assert argon_units > flash_units
+    neon_units = calculate_compute_units("gemini-4-neon", usage)
+    assert neon_units > flash_units
 
     dec_units = calculate_compute_units("gemini-decision-1", Usage(input=1_000_000))
     assert dec_units == pytest.approx(0.067)
